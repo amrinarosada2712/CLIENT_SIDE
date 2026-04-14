@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOMBSKUY</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+
+<body>
+    <div>
+        <div id="welcome" class="container">
+            <form onsubmit="game.play(event)">
+                <img src="./assets/logo.png" alt="">
+                <div>
+                    <input type="text" name="username" id="username-input" oninput="game.disablePlayButton(event)"
+                        placeholder="Input Username" class="input">
+                </div>
+                <div>
+                    <select name="level" id="level-input" class="input" required>
+                        <option value="">Select Level</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <div style="display: flex; justify-content: space-between; margin-top: 1rem; gap: 2rem;">
+                    <button type="submit" class="button" disabled id="play-button">Play</button>
+                    <button type="button" class="button" onclick="game.instruction()">Instruction</button>
+                </div>
+            </form>
+
+            <div class="alert hidden" id="instruction">
+                <div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
+                        <div>How to play game</div>
+                        <div>
+                            <button type="button" onclick="game.instruction()">X</button>
+                        </div>
+                    </div>
+                    <ol style="padding-left: 1rem;">
+                        <li>Input Username</li>
+                        <li>Put the bomb</li>
+                        <li>Blow up as many walls as possible</li>
+                        <li>Blow up enemies</li>
+                        <li>Enjoy!</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <div id="game-container" class="container hidden">
+            <div id="game">
+                <img src="./assets/background.jpg" class="background" alt="">
+                <div style="display: flex; flex-direction: column; gap: 2px; padding-top: 65px;">
+                    <div class="row">
+                        <div class="col" id="11"></div>
+                        <div class="col" id="21"></div>
+                        <div class="col" id="31"></div>
+                        <div class="col" id="41"></div>
+                        <div class="col" id="51"></div>
+                        <div class="col" id="61"></div>
+                        <div class="col" id="71"></div>
+                        <div class="col" id="81"></div>
+                        <div class="col" id="91"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="12"></div>
+                        <div class="col block" id="22"></div>
+                        <div class="col" id="32"></div>
+                        <div class="col block" id="42"></div>
+                        <div class="col" id="52"></div>
+                        <div class="col block" id="62"></div>
+                        <div class="col" id="72"></div>
+                        <div class="col block" id="82"></div>
+                        <div class="col" id="92"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="13"></div>
+                        <div class="col" id="23"></div>
+                        <div class="col" id="33"></div>
+                        <div class="col" id="43"></div>
+                        <div class="col" id="53"></div>
+                        <div class="col" id="63"></div>
+                        <div class="col" id="73"></div>
+                        <div class="col" id="83"></div>
+                        <div class="col" id="93"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="14"></div>
+                        <div class="col block" id="24"></div>
+                        <div class="col" id="34"></div>
+                        <div class="col block" id="44"></div>
+                        <div class="col" id="54"></div>
+                        <div class="col block" id="64"></div>
+                        <div class="col" id="74"></div>
+                        <div class="col block" id="84"></div>
+                        <div class="col" id="94"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="15"></div>
+                        <div class="col" id="25"></div>
+                        <div class="col" id="35"></div>
+                        <div class="col" id="45"></div>
+                        <div class="col" id="55"></div>
+                        <div class="col" id="65"></div>
+                        <div class="col" id="75"></div>
+                        <div class="col" id="85"></div>
+                        <div class="col" id="95"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="16"></div>
+                        <div class="col block" id="26"></div>
+                        <div class="col" id="36"></div>
+                        <div class="col block" id="46"></div>
+                        <div class="col" id="56"></div>
+                        <div class="col block" id="66"></div>
+                        <div class="col" id="76"></div>
+                        <div class="col block" id="86"></div>
+                        <div class="col" id="96"></div>
+                    </div>
+                    <div class="row">
+                        <div class="col" id="17"></div>
+                        <div class="col" id="27"></div>
+                        <div class="col" id="37"></div>
+                        <div class="col" id="47"></div>
+                        <div class="col" id="57"></div>
+                        <div class="col" id="67"></div>
+                        <div class="col" id="77"></div>
+                        <div class="col" id="87"></div>
+                        <div class="col" id="97"></div>
+                    </div>
+
+                </div>
+            </div>
+            <div id="sidebar">
+                <div><img src="./assets/logo_white.png" style="width: 100%;" alt=""></div>
+                <table style="font-size: 1.3rem; margin: 1rem 0; border-spacing: 0.4rem;">
+                    <tr>
+                        <td>Player</td>
+                        <td>:</td>
+                        <td id="username">David</td>
+                    </tr>
+                    <tr>
+                        <td>Time</td>
+                        <td>:</td>
+                        <td id="timer"></td>
+                    </tr>
+                </table>
+                <div id="heart" style="font-size: 2rem;">
+
+                </div>
+                <div>
+                    <table style="font-size: 2rem; border-spacing: 1rem;">
+                        <tr>
+                            <td><img src="./assets/wall_crack.png" alt=""></td>
+                            <td>=</td>
+                            <td id="wall-crack-count">4</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./assets/tnt.png" alt=""></td>
+                            <td>=</td>
+                            <td id="tnt-count">4</td>
+                        </tr>
+                        <tr>
+                            <td><img src="./assets/ice.png" alt=""></td>
+                            <td>=</td>
+                            <td id="ice-count">4</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+
+            <div id="countdown" class="alert hidden" style="font-size: 7rem; color: white;">3</div>
+            <div id="game-over" class="alert hidden">
+                <div style="display: flex; align-items: center; flex-direction: column; gap: 1rem;">
+                    <h1>Game Over</h1>
+                    <p>Good job <span id="username-game-over"></span>! your time <span id="timer-game-over"></span> with results:</p>
+                    <table style="border-spacing: 1rem;">
+                        <tr>
+                            <td><img src="./assets/wall_crack.png" alt=""></td>
+                            <td>=</td>
+                            <td id="wall-crack-count-game-over"></td>
+                            <td><img src="./assets/tnt.png"></td>
+                            <td>=</td>
+                            <td id="tnt-count-game-over"></td>
+                            <td><img src="./assets/ice.png"></td>
+                            <td>=</td>
+                            <td id="ice-count-game-over"></td>
+                        </tr>
+                    </table>
+                    <div>
+                        <button type="button" onclick="game.save()">Save Score</button>
+                        <button type="button" onclick="game.renderLeaderboard()">Leaderboards</button>
+                    </div>
+                </div>
+            </div>
+            <div class="alert hidden" id="pause">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <h2>Game Paused</h2>
+                    <br>
+                    <div>
+                        <button type="button" onclick="game.continue()">Continue</button>
+                    </div>
+                </div>
+            </div>
+            <div class="alert hidden" id="leaderboard">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                    <h2>Leaderboard</h2>
+                    <br>
+                    <table>
+                        <tr>
+                            <th>Player Name</th>
+                            <th>Time</th>
+                            <th><img src="./assets/wall_crack.png" width="30" alt=""></th>
+                            <th><img src="./assets/tnt.png" width="30" alt=""></th>
+                            <th><img src="./assets/ice.png" width="30" alt=""></th>
+                        </tr>
+                    </table>
+                    <div>
+                        <button type="button" onclick="game.reset()">Play Again</button>
+                        <button type="button" onclick="game.reset()">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <script src="./js/timer.js"></script>
+    <script src="./js/dog.js"></script>
+    <script src="./js/wall.js"></script>
+    <script src="./js/item.js"></script>
+    <script src="./js/player.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+
+</html>
